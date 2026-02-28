@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Converted from Markdown</title>
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+      line-height: 1.6; 
+      max-width: 800px; 
+      margin: 0 auto; 
+      padding: 20px;
+      color: #333;
+    }
+    h1, h2, h3 { color: #333; margin-top: 1.5em; margin-bottom: 0.5em; }
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.5em; }
+    h3 { font-size: 1.2em; }
+    code { 
+      background: #f4f4f4; 
+      padding: 2px 4px; 
+      border-radius: 3px; 
+      font-family: 'Courier New', monospace;
+    }
+    pre { 
+      background: #f4f4f4; 
+      padding: 15px; 
+      border-radius: 5px; 
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      line-height: 1.4;
+    }
+    blockquote { 
+      border-left: 4px solid #ddd; 
+      margin: 1em 0; 
+      padding-left: 20px; 
+      color: #666;
+      font-style: italic;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1em 0;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f5f5f5;
+      font-weight: bold;
+    }
+    ul, ol {
+      margin: 1em 0;
+      padding-left: 2em;
+    }
+    li {
+      margin: 0.5em 0;
+    }
+  </style>
+</head>
+<body>
+<h1>Лабораторная работа №2</h1>
+<h2>Первоначальная настройка Git</h2>
+<p>Студент: Филиппов Рудольф Павлович<br>Группа: НБИбд-02-25<br>Дисциплина: Операционные системы </p>
+<hr>
+<h1>Цель работы</h1>
+<ul>
+<li>Изучить принципы работы систем контроля версий (VCS)</li>
+<li>Освоить базовые команды Git</li>
+<li>Настроить SSH-аутентификацию</li>
+<li>Создать и настроить PGP-подпись коммитов</li>
+<li>Подключить локальный репозиторий к GitHub</li>
+</ul>
+<hr>
+<h1>Что такое VCS?</h1>
+<p>Система контроля версий (VCS) — это инструмент для:</p>
+<ul>
+<li>хранения истории изменений файлов</li>
+<li>совместной работы над проектом</li>
+<li>отката к предыдущим версиям</li>
+<li>отслеживания авторства изменений</li>
+</ul>
+<hr>
+<h1>Централизованные и распределённые VCS</h1>
+<h2>Централизованные:</h2>
+<ul>
+<li>один центральный сервер</li>
+<li>пользователи работают через него<br>Примеры: CVS, Subversion</li>
+</ul>
+<h2>Распределённые:</h2>
+<ul>
+<li>у каждого полная копия репозитория</li>
+<li>можно работать офлайн<br>Пример: Git</li>
+</ul>
+<hr>
+<h1>Git — распределённая VCS</h1>
+<p>Преимущества Git:</p>
+<ul>
+<li>высокая скорость работы</li>
+<li>полноценная локальная история</li>
+<li>удобная работа с ветками</li>
+<li>безопасное хранение данных</li>
+</ul>
+<hr>
+<h1>Установка программного обеспечения</h1>
+<p>Установка Git:</p>
+<pre><code class="language-bash">sudo dnf install git
+
+# Базовая настройка Git
+
+Настройка имени и email:
+
+``` bash
+git config --global user.name &quot;Name Surname&quot;
+git config --global user.email &quot;work@mail&quot;
+
+Дополнительные параметры:
+
+```bash
+git config --global core.quotepath false
+git config --global init.defaultBranch master
+git config --global core.autocrlf input
+git config --global core.safecrlf warn
+
+# Основные команды Git 
+
+Команда
+Назначение
+git init
+Инициализация репозитория
+git status
+Проверка состояния
+git add
+Добавление файлов
+git commit
+Создание коммита
+git push
+Отправка изменений
+git pull
+Получение изменений
+git branch
+Работа с ветками
+
+# Создание SSH-ключей 
+
+RSA 4096 бит:
+
+```bash
+ssh-keygen -t rsa -b 4096
+
+Ed25519:
+
+```bash
+ssh-keygen -t ed25519
+
+Добавление открытого ключа в GitHub
+
+# Создание PGP-ключа 
+
+Генерация ключа:
+
+```bash
+gpg --full-generate-key
+
+Параметры:
+ • Тип: RSA and RSA
+ • Размер: 4096
+ • Срок действия: не ограничен
+
+# Настройка подписи коммитов 
+
+Указание ключа:
+
+```bash
+git config --global user.signingkey &lt;Fingerprint&gt;
+git config --global commit.gpgsign true
+
+Подписанный коммит:
+
+```bash
+git commit -S -m &quot;Signed commit&quot;
+
+# Создание удаленного репозитория 
+
+Создание репозитория:
+
+```bash
+gh repo create study_2022-2023_os-intro --public
+
+Клонирование:
+
+```bash
+git clone git@github.com:&lt;username&gt;/study_2022-2023_os-intro.git
+
+___
+
+# Результаты работы
+ • Установлен Git
+ • Настроена глобальная конфигурация
+ • Созданы SSH и PGP ключи
+ • Настроена подпись коммитов
+ • Создан удалённый репозиторий
+ • Организовано рабочее пространство
+
+⸻
+
+# Выводы
+
+В ходе работы:
+ • Изучены принципы работы VCS
+ • Освоены базовые команды Git
+ • Настроена безопасная аутентификация
+ • Получены практические навыки работы с удалённым репозиторием
+
+Цель лабораторной работы достигнута.
+</code></pre>
+
+</body>
+</html>

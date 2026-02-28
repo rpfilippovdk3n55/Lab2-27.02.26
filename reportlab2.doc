@@ -1,0 +1,340 @@
+﻿
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset='utf-8'>
+        <title>Converted from Markdown</title>
+        <!--[if gte mso 9]>
+        <xml>
+          <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotPromptForConvert/>
+            <w:DoNotShowInsertAsIcon/>
+          </w:WordDocument>
+        </xml>
+        <![endif]-->
+        <style>
+          @page {
+            size: A4;
+            margin: 2.54cm;
+          }
+          body { 
+            font-family: 'Times New Roman', serif; 
+            font-size: 12pt;
+            line-height: 1.5; 
+            margin: 0;
+            padding: 0;
+            color: #000;
+          }
+          h1 { font-size: 18pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h2 { font-size: 16pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h3 { font-size: 14pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          p { margin: 6pt 0; }
+          code { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 2pt;
+            border: 1pt solid #ddd;
+          }
+          pre { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 6pt;
+            border: 1pt solid #ddd;
+            margin: 6pt 0;
+            white-space: pre-wrap;
+          }
+          blockquote { 
+            border-left: 3pt solid #ccc;
+            margin: 6pt 0;
+            padding-left: 12pt;
+            font-style: italic;
+          }
+          table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 6pt 0;
+          }
+          th, td {
+            border: 1pt solid #000;
+            padding: 3pt 6pt;
+            text-align: left;
+          }
+          th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+          }
+          ul, ol {
+            margin: 6pt 0;
+            padding-left: 24pt;
+          }
+          li {
+            margin: 3pt 0;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Лабораторная работа №2</h1>
+<h2>Первоначальная настройка Git</h2>
+<hr>
+<h2>Титульный лист</h2>
+<p>Дисциплина: Операционные системы<br>Лабораторная работа №2<br>Тема: Первоначальная настройка Git  </p>
+<p>Студент: Филиппов Рудольф Павлович
+Группа: НБИбд-02-25<br>Дата выполнения: 27.02.26 </p>
+<hr>
+<h2>1. Цель работы</h2>
+<ul>
+<li>Изучить идеологию и применение средств контроля версий.  </li>
+<li>Освоить практические навыки работы с системой контроля версий Git.  </li>
+<li>Настроить безопасную работу с удалённым репозиторием на GitHub.  </li>
+<li>Создать SSH- и PGP-ключи для аутентификации и подписи коммитов.</li>
+</ul>
+<hr>
+<h2>2. Теоретические сведения</h2>
+<h3>2.1 Системы контроля версий (VCS)</h3>
+<p>Система контроля версий (Version Control System, VCS) — это программное обеспечение, предназначенное для отслеживания изменений в файлах проекта и организации совместной работы над ними.</p>
+<p>Основные задачи VCS:</p>
+<ul>
+<li>хранение истории изменений;</li>
+<li>совместная работа нескольких разработчиков;</li>
+<li>разрешение конфликтов;</li>
+<li>откат к предыдущим версиям;</li>
+<li>ведение журнала изменений.</li>
+</ul>
+<h3>2.2 Централизованные и распределённые системы</h3>
+<p>В централизованных системах существует единый сервер, который хранит основное хранилище проекта. Пользователи получают рабочие копии и отправляют изменения на сервер. Примеры: CVS, Subversion.</p>
+<p>В распределённых системах каждый пользователь имеет полную копию репозитория с историей изменений. Работа возможна без постоянного подключения к серверу. Пример — Git.</p>
+<hr>
+<h2>3. Основные команды Git</h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>git init</td>
+<td>Инициализация репозитория</td>
+</tr>
+<tr>
+<td>git status</td>
+<td>Просмотр состояния файлов</td>
+</tr>
+<tr>
+<td>git add</td>
+<td>Добавление файлов в индекс</td>
+</tr>
+<tr>
+<td>git commit</td>
+<td>Создание коммита</td>
+</tr>
+<tr>
+<td>git push</td>
+<td>Отправка изменений на сервер</td>
+</tr>
+<tr>
+<td>git pull</td>
+<td>Получение изменений</td>
+</tr>
+<tr>
+<td>git branch</td>
+<td>Работа с ветками</td>
+</tr>
+<tr>
+<td>git checkout</td>
+<td>Переключение веток</td>
+</tr>
+<tr>
+<td>git merge</td>
+<td>Слияние веток</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. Ход выполнения работы</h2>
+<h3>4.1 Установка программного обеспечения</h3>
+<p>Установка Git:</p>
+<pre><code class="language-bash">sudo dnf install git
+
+Установка GitHub CLI:
+
+```bash
+sudo dnf install gh
+
+### 4.2 Базовая настройка Git
+
+Настройка имени и электронной почты:
+
+```bash
+git config --global user.name &quot;Name Surname&quot;
+git config --global user.email &quot;work@mail&quot;
+
+Настройка котировки и параметров:
+
+```bash
+git config --global core.quotepath false
+git config --global init.defaultBranch master
+git config --global core.autocrlf input
+git config --global core.safecrlf warn
+
+### 4.3 Создание SSH-ключей 
+
+Создание RSA-ключа:
+
+```bash
+ssh-keygen -t rsa -b 4096
+
+Создание ключа Ed25519:
+
+```bash
+ssh-keygen -t ed25519
+
+### 4.4 Создание PGP-ключа
+
+Генерация ключа:
+
+```bash
+gpg --full-generate-key
+
+Параметры:
+
+Тип: RSA and RSA
+Размер: 4096
+Срок действия: не ограничен 
+
+Просмотр ключей:
+
+```bash
+gpg --list-secret-keys --keyid-format LONG
+
+Экспорт ключа:
+
+```bash
+gpg --armor --export &lt;Fingerprint&gt;
+
+Ключ был добавлен в настройки профиля GitHub
+
+### 4.5 Настройка подписи коммитов 
+
+```bash
+git config --global user.signindkey &lt;Fingerprint&gt;
+git config --global commit. Gpgsign true
+git config --global gpg.program $(which gpg2)
+
+Создание подписанного коммита:
+
+```bash
+git commit -S -m &quot;Signed commit&quot;
+
+### 4.6 Создание рабочего пространства
+
+Создание каталога:
+
+```bash
+mkdir -p ~/work/study/2022-2023/&quot;Операционные системы&quot;
+cd ~/work/study/2022-2023/&quot;Операционные системы&quot;
+
+Создание репозитория:
+
+```bash
+gh repo create study_2022-2023_os-intro --public
+
+Клонирование репозитория:
+
+```bash
+git clone git@github.com:&lt;username&gt;/study_2022-2023_os-intro.git
+
+___
+
+### 5. Результаты выполнения работы
+
+В ходе лабораторной работы:
+ • Установлен Git и GitHub CLI.
+ • Настроена глобальная конфигурация Git.
+ • Созданы SSH-ключи.
+ • Создан PGP-ключ для подписи коммитов.
+ • Настроена автоматическая подпись коммитов.
+ • Создан и опубликован удалённый репозиторий.
+ • Организовано рабочее пространство для курса.
+
+⸻
+
+### 6. Выводы
+
+В ходе выполнения лабораторной работы были изучены принципы работы систем контроля версий и получены практические навыки работы с Git.
+
+Была настроена безопасная аутентификация через SSH и реализована криптографическая подпись коммитов с использованием PGP.
+
+Цель работы достигнута полностью.
+
+___
+
+
+### 7. Ответы на контрольные вопросы
+
+1. Что такое системы контроля версий (VCS)?
+
+VCS — это программные системы, предназначенные для хранения истории изменений файлов и организации совместной работы.
+
+2. Понятия: хранилище, commit, история, рабочая копия
+ • Хранилище (repository) — база проекта с историей изменений.
+ • Commit — зафиксированное изменение.
+ • История — последовательность коммитов.
+ • Рабочая копия — локальная версия файлов проекта.
+
+3. Централизованные и распределённые VCS
+
+Централизованные используют один сервер (например, Subversion).
+Распределённые позволяют каждому пользователю иметь полную копию (Git).
+
+4. Действия при единоличной работе
+
+Инициализация репозитория → изменение файлов → добавление → коммит.
+
+5. Работа с общим хранилищем
+
+Получение изменений → создание ветки → коммит → отправка на сервер → слияние.
+
+6. Основные задачи Git
+ • хранение истории изменений;
+ • ветвление и слияние;
+ • распределённая работа;
+ • контроль целостности данных.
+
+7. Основные команды Git
+
+init, add, commit, push, pull, status, branch, checkout, merge.
+
+___
+
+### 8. Примеры использования 
+
+Локальная работа:
+
+```bash
+git init
+git add .
+git commit -m &quot;Initial commit&quot;
+
+Работа с удаленным репозиторием:
+
+```bash
+git push
+git pull
+
+___
+
+### 9. Что такое ветви?
+
+Ветви (branches) — это параллельные линии разработки, позволяющие изолировать изменения.
+
+___
+
+### 10. Игнорирование файлов
+
+Для исключения файлов используется файл .gitignore, в котором задаются шаблоны игнорируемых файлов.
+</code></pre>
+
+      </body>
+      </html>
+    
